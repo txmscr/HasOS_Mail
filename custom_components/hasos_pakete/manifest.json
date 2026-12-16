@@ -1,0 +1,21 @@
+{
+  "domain": "hasos_pakete",
+  "name": "HasOS Pakete",
+  "after_dependencies": [
+    "frontend",
+    "lovelace"
+  ],
+  "codeowners": [
+    "@txmscr"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/txmscr/HasOS_Mail",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/txmscr/HasOS_Mail/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}
