@@ -11,4 +11,4 @@ def test_version_matches_manifest():
 
 
 def test_version():
-    assert const.VERSION == "1.0.1"
+    assert const.VERSION == "1.1.0"

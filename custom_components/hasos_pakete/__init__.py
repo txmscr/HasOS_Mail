@@ -16,7 +16,7 @@ from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
-from .card_install import BUNDLED_CARD, card_hash, card_url, remove_old_copy
+from .card_install import BUNDLED_CARD, PAKET_KARTE, card_hash, card_url, remove_old_copy
 from .carriers import build_carriers
 from .carriers.base import AuthError, CarrierError
 from .carriers.track17 import (
@@ -49,6 +49,7 @@ from .const import (
     IMAP_SECURITY_SSL,
     LEGACY_IMAP_HOST,
     LEGACY_NOTIFY_EVENTS,
+    PAKET_KARTE_URL,
     SELECTABLE_CARRIERS,
     entry_country,
 )
@@ -181,12 +182,17 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     # Guard the static-path registration; the card is exercised in a real HA.
     if getattr(hass, "http", None) is not None:
         await hass.http.async_register_static_paths(
-            [StaticPathConfig(CARD_URL, str(BUNDLED_CARD), False)]
+            [
+                StaticPathConfig(CARD_URL, str(BUNDLED_CARD), False),
+                StaticPathConfig(PAKET_KARTE_URL, str(PAKET_KARTE), False),
+            ]
         )
         hass.http.register_view(ImportMailView())
 
     try:
-        digest = await hass.async_add_executor_job(lambda: card_hash(BUNDLED_CARD.read_bytes()))
+        digest = await hass.async_add_executor_job(
+            lambda: card_hash(BUNDLED_CARD.read_bytes() + PAKET_KARTE.read_bytes())
+        )
     except OSError as err:
         _LOGGER.warning("Could not read the bundled card (%s)", err)
         digest = "0"

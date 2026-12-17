@@ -5,7 +5,7 @@ from datetime import timedelta
 from typing import Any, Protocol
 
 DOMAIN = "hasos_pakete"
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 
 CONF_DHL_API_KEY = "dhl_api_key"
 CONF_COUNTRY = "country"
@@ -166,6 +166,8 @@ STORAGE_VERSION = 1
 
 CARD_URL = "/hasos_pakete/hasos-pakete-card.js"
 LOCAL_CARD_URL = "/local/hasos_pakete/hasos-pakete-card.js"
+# Die HasOS-Paket-Karte (custom:paket-karte), von hasos-pakete-card.js mitgeladen.
+PAKET_KARTE_URL = "/hasos_pakete/paket-karte.js"
 
 CARRIER_AUTO = "auto"
 MAX_EVENTS = 5

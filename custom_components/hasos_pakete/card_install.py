@@ -12,6 +12,7 @@ _LOGGER = logging.getLogger(__name__)
 
 CARD_FILE = "hasos-pakete-card.js"
 BUNDLED_CARD = Path(__file__).parent / "frontend" / CARD_FILE
+PAKET_KARTE = Path(__file__).parent / "frontend" / "paket-karte.js"
 
 
 def card_hash(content: bytes) -> str:
