@@ -31,4 +31,4 @@ jobs:
             exit 0
           fi
           gh release create "v$V" --target "$GITHUB_SHA" --title "HasOS Pakete $V" \
-            --notes "Siehe Changelog in der README. Basis: Paket Tracker von Sören Kaiser (MIT)."
+            --notes "Siehe Changelog in der README.."

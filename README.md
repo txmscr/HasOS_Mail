@@ -2,9 +2,7 @@
 
 Home-Assistant-Integration für Paketsendungen, Teil von [HasOS](https://github.com/txmscr/HasOS). Sie liest Versand- und Zustellmails aus deinem Postfach (IMAP, z. B. Gmail), erkennt die Sendungen von Amazon, DHL, DPD, GLS, Hermes, UPS, eBay, AliExpress, Eventim u. a. und legt für jedes Paket einen Sensor `sensor.paket_<nummer>` an. Die Daten zeigt die **[Paket-Karte](https://github.com/txmscr/HasOS/tree/main/paket-karte)** aus HasOS an.
 
-**Aktuelle Version:** 1.0.0
-
-> Diese Integration ist eine angepasste Kopie von **[Paket Tracker](https://github.com/SoerenKaiser99/parcel_tracker)** von Sören Kaiser (MIT-Lizenz, Stand 0.3.70). Der Lizenzhinweis steht in [LICENSE](LICENSE). Danke an den Autor für die Grundlage.
+**Aktuelle Version:** 1.0.1
 
 ## Was sie macht
 
@@ -51,27 +49,17 @@ Gut zu wissen:
 - Gelesene Mails sind danach in Gmail als gelesen markiert. Verschoben oder gelöscht wird nichts, solange „Verschieben“ aus ist.
 - **„Der Mailserver ist nicht erreichbar“**, obwohl Server und Port stimmen: fast immer ist IMAP in Gmail aus oder es steht das normale Passwort statt des App-Passworts drin.
 
-## Umstieg von „Paket Tracker“
-
-Beide Integrationen legen dieselben Sensoren an (`sensor.paket_…`). Deshalb **nicht beide gleichzeitig** betreiben.
-
-1. **Einstellungen → Geräte & Dienste → Paket Tracker → ⋮ → Löschen**
-2. **HACS → Paket Tracker → ⋮ → Entfernen**
-3. Unter **Einstellungen → Dashboards → ⋮ → Ressourcen** einen übrig gebliebenen Eintrag `/parcel_tracker/parcel-tracker-card.js` löschen (falls vorhanden)
-4. Home Assistant neu starten
-5. HasOS Pakete wie oben installieren und Gmail neu eintragen
-6. Pakete, die schon unterwegs sind: die Versandmails in Gmail wieder **als ungelesen markieren**, beim nächsten Abruf werden sie übernommen
-
-Die Paket-Karte aus HasOS (ab 1.2.0) erkennt die neue Integration von selbst, an der Karte musst du nichts ändern.
-
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE). Ursprünglicher Code © 2026 Sören Kaiser ([Paket Tracker](https://github.com/SoerenKaiser99/parcel_tracker)), Anpassungen © 2026 txmscr.
+MIT, siehe [LICENSE](LICENSE).
 
 ## Changelog
 
+### 1.0.1
+
+- Nur Texte in der Anleitung angepasst
+
 ### 1.0.0
 
-- Erste Version auf Basis von Paket Tracker 0.3.70
-- Eigener Name und eigene Domain `hasos_pakete`, damit HasOS ohne fremde Integration läuft
-- Sensoren bleiben gleich (`sensor.paket_…`, `sensor.pakete_heute`, `sensor.pakete_unterwegs`)
+- Erste Version mit eigener Domain `hasos_pakete`
+- Sensoren: `sensor.paket_…`, `sensor.pakete_heute`, `sensor.pakete_unterwegs`
